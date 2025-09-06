@@ -1,0 +1,58 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Pet {
+protected:
+    string name;
+    string characteristic;
+public:
+    Pet(string n, string c) {
+        name = n;
+        characteristic = c;
+    }
+
+    friend ostream& operator<<(ostream& os, const Pet& p) {
+        os << "Pet: " << p.name << " Characteristic: " << p.characteristic;
+        return os;
+    }
+};
+
+class Dog : public Pet {
+public:
+    Dog(string n, string c) : Pet(n, c) {}
+    friend ostream& operator<<(ostream& os, const Dog& d) {
+        os << "Dog: " << d.name << " Characteristic: " << d.characteristic;
+        return os;
+    }
+};
+
+class Cat : public Pet {
+public:
+    Cat(string n, string c) : Pet(n, c) {}
+    friend ostream& operator<<(ostream& os, const Cat& c) {
+        os << "Cat: " << c.name << " Characteristic: " << c.characteristic;
+        return os;
+    }
+};
+
+class Parrot : public Pet {
+public:
+    Parrot(string n, string c) : Pet(n, c) {}
+    friend ostream& operator<<(ostream& os, const Parrot& p) {
+        os << "Parrot: " << p.name << " Characteristic: " << p.characteristic;
+        return os;
+    }
+};
+
+int main() {
+    Dog d("Lev", "Loyal and kind");
+    Cat c("Jujka", "Likes milk and scared of dogs");
+    Parrot p("Pavlik", "Can talk and act ");
+
+    cout << d << endl;
+    cout << c << endl;
+    cout << p << endl;
+
+    return 0;
+}
